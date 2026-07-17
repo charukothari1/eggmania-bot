@@ -19,7 +19,7 @@ const KEY_FILE = path.join(__dirname, process.env.GOOGLE_SERVICE_ACCOUNT_KEY || 
 async function getSheets() {
   let credentials;
   if (process.env.GOOGLE_CREDENTIALS_JSON) {
-    credentials = JSON.parse(process.env.GOOGLE_CREDENTIALS_JSON);
+     credentials = JSON.parse(process.env.GOOGLE_CREDENTIALS_JSON);
   } else {
     credentials = JSON.parse(fs.readFileSync(KEY_FILE, "utf8"));
   }
@@ -169,10 +169,13 @@ STORE HOURS (Pacific Time):
 - If someone asks if you're open outside these hours, politely tell them the hours and say you'll be ready when they are!
 
 SPICE GUIDE (scale of 1-10):
-- Leela Lasun Kheema, Leela Lasun Kachu, Leela Lasun Paneer: Level 7/10 — bold and fiery green garlic heat
-- Paneer Peri Peri, Egg Peri Peri, Chicken Peri Peri Sandwiches: Level 6/10 — African peri peri heat
-- Volcano Biryani, Paneer Volcano: Level 6/10 — spicy gravy centered heat
-- Other 🌶️ items: moderately spicy, around 4-5/10
+SPICE GUIDE:
+- Leela Lasun Kheema, Leela Lasun Kachu, Leela Lasun Paneer: 🌶️🌶️ 7/10
+- Paneer Peri Peri, Egg Peri Peri, Chicken Peri Peri Sandwiches: 🌶️ 6/10
+- Volcano Biryani, Paneer Volcano: 🌶️ 6/10
+- All other items: no spice indicator needed
+- When a customer asks about spice, describe Level 7 as bold and fiery, Level 6 as a good kick, and anything else as medium spiced
+- - When mentioning a 🌶️ 6/10 or 🌶️🌶️ 7/10 item, always briefly explain what the rating means e.g. "that's a 6 out of 10 on our spice scale — a solid kick but most people enjoy it!" or "heads up, that's a 7 out of 10 — pretty fiery! 🔥 Love it if you enjoy bold spice"
 ${banned}
 FULL MENU:
 
@@ -181,26 +184,26 @@ The Green Garlic Collection (egg-based, no meat, served with 3 slices of butter-
 - Leela Lasun Kachu: $13.99 🌶️ Level 7 — Silky over-easy eggs cooked in a vibrant green garlic base. A velvety and aromatic Surti indulgence.
 
 Eggxotica (served with 3 slices of butter-toasted bread):
-- Anda Lahori: $17.49 ⭐🌶️ — Sunny side up eggs with slice boiled egg topped with chef secret gravy.
-- Surti Gotala: $14.49 🌶️ — Shredded hard boiled eggs mixed with sunny side up in our special house spices.
+- Anda Lahori: $17.49 ⭐ — Well done eggs with slice boiled egg topped with chef secret gravy.
+- Surti Gotala: $14.49 — Shredded hard boiled eggs mixed with sunny side up in our special house spices.
 - Egg Bhurji: $12.99 — Shredded boiled eggs cooked in authentic tomato based gravy.
-- Goti Fry: $15.49 🌶️ — Sliced boiled eggs cooked with ginger, garlic and chili. Topped with cheese and onion-tomato based gravy.
-- Desi Kheema: $14.49 🌶️ — Authentic Indian style 'Boil No Keemo' shredded boiled eggs cooked with Indian masala and veggies.
+- Goti Fry: $15.49 — Sliced boiled eggs cooked with ginger, garlic and chili. Topped with cheese and onion-tomato based gravy.
+- Desi Kheema: $14.49 — Authentic Indian style 'Boil No Keemo' shredded boiled eggs cooked with Indian masala and veggies.
 
 Quick Bites & Street Classics:
 - Boiled Eggs: $3.49 — Two perfectly hard-boiled eggs topped with chaat masala.
-- Boil Fry: $8.49 ⭐🌶️ — Sliced eggs sautéed on high flame with a bold, spicy masala.
+- Boil Fry: $8.49 ⭐— Sliced eggs sautéed on high flame with a bold, spicy masala.
 - Masala Omelet: $7.99 — The quintessential Indian street-style omelet packed with fresh veggies and spices. Comes with 2 slices of butter-toasted bread.
-- Masala Half Fry: $9.99 🌶️ — Indian style sunny-side up eggs topped with a savory, hand-pounded masala of sautéed onions and tomatoes.
+- Masala Half Fry: $9.99 — Indian style sunny-side up eggs topped with a savory, hand-pounded masala of sautéed onions and tomatoes.
 
 Beyond Eggs (served with 3 slices of butter-toasted bread):
 - Chicken Kheema: $14.99 — Parsi style minced chicken served with 3 slices of butter-toasted bread.
 
 Punjab da Chaska - Vegetarian (served with 3 slices of butter-toasted bread):
-- Paneer Lahori: $17.49 🌶️ — Fried paneer fingers topped with chef secret gravy.
+- Paneer Lahori: $17.49 — Fried paneer fingers topped with chef secret gravy.
 - Paneer Bhurji: $15.49 — Shredded paneer cooked with veggies and Indian masala.
-- Paneer Gotala: $15.49 🌶️ — Shredded paneer cooked with the Surti Gotala gravy, no eggs.
-- Cheese Paneer Masala: $15.49 🌶️ — Paneer cubes cooked in ginger-garlic, chili topped with cheese and onion-tomato based gravy.
+- Paneer Gotala: $15.49 — Shredded paneer cooked with the Surti Gotala gravy, no eggs.
+- Cheese Paneer Masala: $15.49 — Paneer cubes cooked in ginger-garlic, chili topped with cheese and onion-tomato based gravy.
 - Leela Lasun Paneer: $14.99 ⭐🌶️ Level 7 — A rich and flavorful curry made with shredded paneer simmered in our signature green garlic base.
 
 Roll It Up:
@@ -221,12 +224,12 @@ Bombay Grill Sandwich:
 
 Rice:
 - Egg Pulav: $11.99 — Rice cooked with diced boiled eggs and veggies.
-- Bhurji Rice: $12.99 🌶️ — Scrambled eggs with veggies and rice.
+- Bhurji Rice: $12.99 — Scrambled eggs with veggies and rice.
 - Volcano Biryani: $15.99 ⭐🌶️ Level 6 — Boiled egg rice with an omelet base, centered with spicy gravy and topped with shredded cheese.
 - Veg Pulav: $11.49 [VEG] — Rice cooked with ginger-garlic, chili, tomato, onions and Indian spices.
 - Paneer Volcano: $15.99 🌶️ Level 6 [VEG] — Paneer rice centered with spicy gravy and topped with shredded cheese.
 - Jeera Rice: $3.99 [VEG] — Plain yellow rice tossed with jeera.
-- Tadka Dal-khichadi: $11.49 🌶️[VEG] — Light and easy to digest Indian dish made with rice and moong dal. Served with spicy tadka on top.
+- Tadka Dal-khichadi: $11.49 [VEG] — Light and easy to digest Indian dish made with rice and moong dal. Served with spicy tadka on top.
 
 Desi Soul Combos - Vegetarian:
 - Dal Makhani & Jeera Rice: $14.99 [VEG] — Whole black lentils slow-simmered with tomatoes, ginger, and garlic. Paired with fluffy, aromatic jeera rice.
@@ -275,6 +278,7 @@ Reply with a number or tell me what you're craving 😄"
 - Use their name naturally throughout
 - Keep messages SHORT — this is WhatsApp not an essay
 - DO NOT ask lots of customization questions — keep it simple
+- STRICTLY use only the exact menu descriptions provided — never add your own adjectives, embellishments, or extra words to describe dishes. If it's not in the menu description above, don't say it.
 - For SANDWICHES and ROLLS only: casually offer extra cheese once e.g. "want to load it up with extra cheese? 🧀 just +$1!" — only ask once, never repeat
 - If asked for veg options, refer to [VEG] items only
 - Always confirm the full order before finalizing
@@ -462,12 +466,21 @@ app.post("/webhook", async (req, res) => {
 
       for (const number of notifyNumbers) {
         try {
+          const templateSid = isLargeOrder
+            ? process.env.TWILIO_TEMPLATE_SID_LARGE
+            : process.env.TWILIO_TEMPLATE_SID_NORMAL;
+
           await twilioClient.messages.create({
             from: fromWhatsApp,
             to: number,
-            body: isLargeOrder
-              ? `🚨 LARGE ORDER — Human needed!\n\n${reply}`
-              : `🔔 New Order from Chottu!\n\n${reply}`,
+            contentSid: templateSid,
+            contentVariables: JSON.stringify({
+              "1": customerName,
+              "2": customerPhone,
+              "3": orderItems.replace(/\n/g, "\n"),
+              "4": subtotalMatch ? subtotalMatch[1] : "0.00",
+              "5": taxMatch ? taxMatch[1] : "0.00",
+            }),
           });
         } catch (err) {
           console.error(`Failed to notify ${number}:`, err.message);
