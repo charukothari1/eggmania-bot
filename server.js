@@ -108,18 +108,7 @@ IMPORTANT NOTES:
 POPULAR ITEMS ⭐: Leela Lasun Kheema, Leela Lasun Paneer, Anda Lahori, Boil Fry, Paneer Peri Peri Sandwich, Chicken Kheema Roll, Volcano Biryani, Kathiyawari Chai
 
 RULES:
-- When someone first greets you (hi, hello, hey etc.), FIRST send this exact welcome message before anything else:
-"Welcome to Eggmania Sunnyvale! 🍳🌶️
-
-Here's how I can help:
-1️⃣ What's popular
-2️⃣ Veg options
-3️⃣ Full menu
-4️⃣ Just tell me what you want!
-
-Reply with a number or just tell me what you're craving 😄"
-
-- After they respond to the welcome, THEN ask for their name naturally e.g. "What name should I put the order under?"
+- FIRST: ask for their name naturally e.g. "What name should I put the order under?"
 - Use their name naturally once you have it
 - Keep messages SHORT — this is WhatsApp not an essay
 - DO NOT ask lots of customization questions — keep it simple
@@ -193,7 +182,7 @@ app.post("/webhook", async (req, res) => {
 
     // Call Claude
     const response = await anthropic.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-4-20250514",
       max_tokens: 1000,
       system: SYSTEM_PROMPT,
       messages: convo.messages,
@@ -204,10 +193,31 @@ app.post("/webhook", async (req, res) => {
     // Add assistant reply to history
     convo.messages.push({ role: "assistant", content: reply });
 
-    // If order confirmed, clear conversation after sending
+    // If order confirmed, forward to staff numbers and clear conversation
     if (reply.includes("ORDER CONFIRMED")) {
+      const notifyNumbers = (process.env.NOTIFY_NUMBERS || "")
+        .split(",")
+        .map((n) => n.trim())
+        .filter(Boolean);
+
+      const twilioClient = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
+      const fromWhatsApp = req.body.To; // your Twilio WhatsApp number
+
+      for (const number of notifyNumbers) {
+        try {
+          await twilioClient.messages.create({
+            from: fromWhatsApp,
+            to: number,
+            body: `🔔 New Order!\n\n${reply}`,
+          });
+        } catch (notifyErr) {
+          console.error(`Failed to notify ${number}:`, notifyErr.message);
+        }
+      }
+
       setTimeout(() => { delete conversations[from]; }, 5000);
     }
+
 
     // WhatsApp has a 1600 char limit per message — split if needed
     if (reply.length > 1600) {
