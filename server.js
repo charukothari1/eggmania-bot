@@ -182,7 +182,7 @@ app.post("/webhook", async (req, res) => {
 
     // Call Claude
     const response = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: "claude-haiku-4-5",
       max_tokens: 1000,
       system: SYSTEM_PROMPT,
       messages: convo.messages,
